@@ -48,20 +48,24 @@
   },
   "homepage": "https://github.com/cdevidts/Videos-Next-Layer#readme",
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.520",
     "@remotion/install-whisper-cpp": "^4.0.520",
     "@remotion/lottie": "4.0.520",
     "@remotion/media-utils": "^4.0.520",
     "@remotion/renderer": "^4.0.520",
     "@remotion/tailwind-v4": "^4.0.520",
+    "@remotion/three": "^4.0.520",
     "@remotion/transitions": "^4.0.520",
+    "@types/three": "^0.171.0",
     "dotenv": "^17.4.2",
     "googleapis": "^178.0.0",
     "lottie-web": "5.13.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "remotion": "^4.0.520",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.171.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.1",

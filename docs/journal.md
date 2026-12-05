@@ -1015,3 +1015,29 @@ eso va un seguimiento que no cambia su sustancia:
 **Lo que no se hizo**: bloquear `emoji:` en `npm run check`. Sería la compuerta de
 verdad, pero el plan del 44 v3 (que Cris pidió no tocar) todavía los usa y `check` lo
 frenaría; conviene decidirlo cuando se rehaga el 44.
+
+## 2026-12-05 · Video de motion graphics 3D + 2D: "¿Tenemos un problema?"
+
+Cris pidió un video de motion graphics 3D y 2D sobre lo difícil que es el negocio 3D,
+"excelente, bajo la marca de Next Layer, y rápido". No hay clips: es animación pura,
+composición nueva `MotionNL` (`src/motion/`), 30 s, 1080×1920.
+
+- Guion: gancho "¿Tenemos un problema?" → "El negocio 3D es difícil" → te piden una pieza
+  que no existe / sin plano, sin medidas / la quieren para ayer / imprimir toma 14 horas
+  → hora 11, una capa se corre (layer shift en 3D) → "Sí. Y nos encanta resolverlo." →
+  el monograma **NL se imprime capa por capa** en three.js (diseño, impresión 3D,
+  prototipado) → proyectos para empresas (trofeos, merch, repuestos, maquetas) →
+  "Siempre hay una siguiente capa." + Next Layer + @nextlayercl.
+- 3D de verdad con `@remotion/three` + `three` (+ `@react-three/fiber@9`, el 8 no acepta
+  React 19). Cada capa es la sección horizontal de las letras, así que se ven líneas de
+  capa; la capa nueva sale naranja y se enfría a azul. El 2D usa tipografía extruida en
+  CSS 3D (`Type3D`), grilla en perspectiva y resaltador naranjo.
+- **El contenedor no tiene GPU**: `--gl=angle` falla al crear el contexto WebGL; hay que
+  renderizar con `--gl=swangle`. El bundle va con `enableCaching: false` (el error de
+  wasm-hash de siempre).
+- Música: Kevin MacLeod "Volatile Reaction" (CC BY 4.0, crédito en la descripción).
+  El tema sube de golpe a los 29,8 s; se arranca a los 12,3 s para que ese drop caiga
+  justo en el reveal del NL. Antes del reveal la música baja al 10 % para el "Sí.".
+- Sin emoji: íconos Phosphor (MIT) pintados con máscara en colores de marca.
+- `scripts/_stills.mjs <frames…>` saca cuadros sueltos con un solo bundle para revisar
+  encuadres rápido.

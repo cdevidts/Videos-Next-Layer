@@ -10,6 +10,7 @@ import {
   reelDurationInFrames,
   type VerticalReelProps,
 } from './lib/reel';
+import {MotionNL, MOTION_FPS, MOTION_FRAMES} from './motion/MotionNL';
 import './style.css';
 
 export const FPS = 30;
@@ -48,6 +49,7 @@ const reelDefaults: VerticalReelProps = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="MotionNL" component={MotionNL} durationInFrames={MOTION_FRAMES} fps={MOTION_FPS} width={1080} height={1920} />
       <Composition
         id="VerticalReel"
         component={VerticalReel}
